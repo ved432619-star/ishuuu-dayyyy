@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <title>A World in Bloom · 2027</title>
+    <link rel="preload" href="assets/lilies.png" as="image" />
+    <link rel="stylesheet" href="bloom.css" />
+    <script defer src="bloom.js"></script>
+    <link rel="stylesheet" href="sky/sky.css" />
+    <script defer src="sky/score.js"></script>
+    <script defer src="sky/audio.js"></script>
+    <script defer src="sky/petal.js"></script>
+    <script defer src="../clocks.js"></script>
+    <script defer src="sky/memories.js"></script>
+    <script defer src="sky/garden.js"></script>
+    <script defer src="sky/sky.js"></script>
+  </head>
+  <body>
+    <main>
+      <canvas aria-hidden="true"></canvas>
+      <div id="orbit" aria-hidden="true"></div>
+      <h1>
+        <svg viewBox="0 0 160 24" aria-hidden="true" fill="#ead2a2">
+          <path
+            d="M80 0Q81 11 89 12Q81 13 80 24Q79 13 71 12Q79 11 80 0M0 12L55 11.6V12.4ZM160 12L105 11.6V12.4Z"
+          />
+          <circle cx="62" cy="12" r="1.5" />
+          <circle cx="98" cy="12" r="1.5" />
+        </svg>
+        <span>Happy New Year,</span>
+        <em>my little pie.</em>
+      </h1>
+    </main>
+
+    <section id="sky" aria-label="A constellation of memories" hidden>
+      <canvas id="space" aria-hidden="true"></canvas>
+      <canvas id="petal" aria-hidden="true"></canvas>
+      <div id="intro" hidden>
+        <div class="sigil" aria-hidden="true">✧</div>
+        <h2>I made you a little <i>sky of your own.</i></h2>
+        <p>
+          Some stars hold memories. Some carry wishes for all that is yet to
+          come. And some are simply there to remind you how lovely it is that
+          you exist.
+        </p>
+        <button id="wander">
+          WANDER AMONG THE STARS <span aria-hidden="true">⟶</span>
+        </button>
+      </div>
+      <div id="thought" hidden></div>
+      <nav id="regions" aria-label="Explore the sky" hidden>
+        <div id="routes"></div>
+        <button id="pause" aria-label="Pause journey">Ⅱ</button>
+        <button id="gardenLink">Garden of Time &nbsp; ⟶</button>
+      </nav>
+      <div id="garden" hidden>
+        <div id="modes">
+          <button id="bud">Until your day</button
+          ><button id="tree">Your time in this world</button>
+        </div>
+        <div id="dial">
+          <small id="date"></small>
+          <div id="reading" role="timer"></div>
+          <small id="estimate"></small>
+        </div>
+        <div id="poem"></div>
+        <button id="last" hidden>One last little thing...</button>
+      </div>
+      <article id="letter" tabindex="0" hidden>
+        <h2>HAPPIEST NEW YEAR, ISHU! ♡</h2>
+        <p>
+          Here's another year of our friendship to enter. This year might have
+          been a little difficult for both of us, but look at us, as usual,
+          we're still here, together.
+        </p>
+        <p>
+          Although the years we've lived are filled with countless things to
+          remember, talk about and be grateful for, let's end this year
+          cherishing all the memories we've made.
+        </p>
+        <p>
+          From noticing the first thing about you, your sweaty hands, to knowing
+          almost everything about you; all our conversations, all the time we've
+          spent together. I still remember those cold winter days when I used to
+          teach you volleyball, and then we'd walk back together, talking all
+          the way. All those times when I didn't even have a scooty, but still
+          made sure to walk with you until you reached home.
+        </p>
+        <p>
+          All the occasions we've celebrated, especially your birthday, my
+          birthday, Friendship Days, Rakhi and so many more.
+        </p>
+        <p>
+          You know, this year I might not know every single secret of yours, but
+          after all the time we've spent together, I can feel what you're
+          feeling and read your mood. The privilege of knowing a person beyond
+          their secrets is far more beautiful.
+        </p>
+        <p>
+          I might not have the perfectly updated album of your adorable
+          photographs lately, but the beauty I see in your soul, whenever we
+          speak or meet, is something no camera or person could ever completely
+          capture.
+        </p>
+        <p>
+          I have said it many times, but I still haven't found the words to
+          completely express how grateful I am to have you. You are definitely
+          the fairytale my children are going to hear about, about how one
+          person can move you emotionally and make you immensely happy and
+          comfortable.
+        </p>
+        <p>
+          And of course, as I have always said, you are my real-world princess,
+          my little baby princess.
+        </p>
+        <p>
+          At the end, I want to promise you that no matter how much you grow, I
+          will never hesitate to hold your sweaty hands and support my little
+          sister, who might get angry or irritated quickly but has a heart purer
+          than the world could ever see. I promise to always make sure that you
+          are doing well, that you reach home safely and that even the tiniest
+          things you might never think about are taken care of.
+        </p>
+        <p>
+          And most importantly, this year, I promise I will never let you lose
+          your spark because of anything. I will never let that pure heart of
+          yours lose its light. I am always with you, Ishu.
+        </p>
+        <p>Love you more than everything and anything.</p>
+        <p>A very, very Happy New Year! ♡</p>
+      </article>
+    </section>
+    <button
+      class="round"
+      id="sound"
+      aria-label="Turn sound on"
+      title="Turn sound on"
+      aria-pressed="false"
+    >
+      <span></span><span></span><span></span><span></span><span></span>
+    </button>
+    <button
+      class="round"
+      id="advance"
+      hidden
+      aria-label="Enter the sky"
+      title="Enter the sky"
+    >
+      ↓
+    </button>
+    <button
+      class="round"
+      id="back"
+      hidden
+      aria-label="Return to the lilies"
+      title="Return to the lilies"
+    >
+      ←
+    </button>
+  </body>
+</html>

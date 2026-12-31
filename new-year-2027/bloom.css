@@ -1,0 +1,93 @@
+@font-face {
+  font-family: Bloom;
+  src: url(assets/roman.ttf);
+}
+@font-face {
+  font-family: Bloom;
+  font-style: italic;
+  src: url(assets/italic.ttf);
+}
+body {
+  margin: 0;
+  background: #000;
+  color: #fff9ee;
+}
+main,
+canvas,
+#orbit {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+main {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+#orbit {
+  pointer-events: none;
+  isolation: isolate;
+}
+#orbit > * {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  will-change: transform;
+}
+.lily {
+  aspect-ratio: 1;
+  background: url(assets/lilies.png) no-repeat;
+  background-size: 200%;
+}
+img {
+  box-sizing: border-box;
+  aspect-ratio: 0.78;
+  object-fit: cover;
+  padding: clamp(2px, 0.38vmin, 5px);
+  background: #e5dcc8;
+  outline: 1px solid #806e4f;
+  outline-offset: -1px;
+  box-shadow:
+    0 8px 23px #000a,
+    0 0 0 3px #12100c;
+}
+h1 {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font:
+    normal min(6vw, 8.6vh) / 1 Bloom,
+    Georgia,
+    serif;
+  letter-spacing: -0.042em;
+  text-shadow: 0 2px 14px #000;
+}
+h1 > * {
+  display: block;
+  opacity: 0;
+}
+em {
+  color: #e6c995;
+  font-size: 1.06em;
+  letter-spacing: -0.035em;
+}
+svg {
+  position: absolute;
+  width: 2.05em;
+  left: 50%;
+  translate: -50%;
+  bottom: 116%;
+}
+@media (max-aspect-ratio: 22/25) {
+  h1 {
+    font-size: min(7.05vw, 7vh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #orbit > * {
+    will-change: auto;
+  }
+}
+

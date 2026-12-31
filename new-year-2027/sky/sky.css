@@ -1,0 +1,580 @@
+[hidden] {
+  display: none !important;
+}
+body {
+  overflow: hidden;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  touch-action: manipulation;
+}
+button:focus-visible {
+  outline: 1px solid #ffe2ac;
+  outline-offset: 5px;
+}
+.round {
+  position: fixed;
+  z-index: 6;
+  border: 1px solid #ead5af52;
+  background: #06070955;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font: 22px Georgia;
+  color: #f0ddb6;
+  transition:
+    background 0.4s,
+    border-color 0.4s;
+}
+.round:hover {
+  background: #826d4a40;
+  border-color: #ead5afae;
+}
+#sound,
+#back {
+  top: max(20px, env(safe-area-inset-top));
+}
+#sound {
+  right: clamp(16px, 3vw, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  opacity: 0.83;
+}
+#sound span {
+  width: 1.4px;
+  background: currentColor;
+  height: 4px;
+}
+#sound span:nth-child(2n) {
+  height: 10px;
+  animation-delay: -0.5s !important;
+}
+#sound span:nth-child(3) {
+  height: 16px;
+  animation-delay: -0.73s !important;
+}
+#sound[aria-pressed="true"] span {
+  animation: level 0.89s ease-in-out infinite alternate;
+}
+#sound[aria-pressed="false"]:after {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 1px;
+  transform: rotate(-47deg);
+  background: #ffe0a6;
+  box-shadow: 0 1px #000;
+}
+@keyframes level {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1.33);
+  }
+}
+#advance {
+  left: 50%;
+  translate: -50%;
+  bottom: max(1vh, env(safe-area-inset-bottom));
+  height: 34px;
+  width: 34px;
+  font-size: 18px;
+}
+#back {
+  left: clamp(16px, 3vw, 54px);
+}
+#sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+#sky {
+  font-family: Bloom, Georgia, serif;
+  touch-action: none;
+  user-select: none;
+}
+#sky canvas {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#intro {
+  position: absolute;
+  left: 9vw;
+  top: 50%;
+  width: min(39vw, 630px);
+  transform: translateY(-50%);
+  text-shadow: 0 2px 18px #000;
+}
+.sigil {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e5c795;
+  font-size: 26px;
+}
+.sigil:after,
+.sigil:before {
+  content: "";
+  width: 75px;
+  height: 1px;
+  background: linear-gradient(90deg, #d9be87, transparent);
+}
+.sigil:before {
+  display: none;
+  rotate: 180deg;
+}
+#intro h2 {
+  margin: 0.25em 0 0.42em;
+  font: normal min(5.35vw, 9vh) / 0.99 Bloom;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+#intro i {
+  display: block;
+  color: #efd5a5;
+}
+#intro p {
+  max-width: 22em;
+  width: 94%;
+  font-size: clamp(19px, min(1.78vw, 3.25vh), 30px);
+  line-height: 1.36;
+  color: #eee9e1;
+  margin: 0;
+}
+#wander,
+#regions small {
+  font:
+    500 clamp(10px, 0.8vw, 13px) / 1.4 Arial,
+    sans-serif;
+  letter-spacing: 0.22em;
+  color: #f0d3a3;
+}
+#wander {
+  margin-top: clamp(16px, 4.3vh, 60px);
+  padding: 12px 0;
+  border-bottom: 1px solid #e0c18866;
+  display: inline-flex;
+  gap: 20px;
+  align-items: center;
+}
+#wander span {
+  font: 22px Georgia;
+  transition: transform 0.6s;
+}
+#wander:hover span {
+  transform: translateX(7px);
+}
+#thought,
+#regions,
+#garden,
+#letter {
+  position: absolute;
+  text-shadow:
+    0 2px 16px #000,
+    0 0 6px #000;
+}
+#thought {
+  top: 79%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(91%, 920px);
+  text-align: center;
+  font: italic clamp(21px, min(3vw, 4.8vh), 46px) / 1.08 Bloom;
+  color: #fff2d6;
+  pointer-events: none;
+  text-wrap: balance;
+}
+#regions {
+  bottom: max(1.8%, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  white-space: nowrap;
+}
+#routes {
+  display: flex;
+  gap: 2vw;
+}
+#regions button,
+#modes button,
+#last {
+  min-height: 44px;
+  color: #f8deb1;
+}
+#routes button {
+  opacity: 0.63;
+  font: italic clamp(16px, 1.45vw, 23px) Bloom;
+}
+#routes button[aria-current="true"],
+#routes button:hover {
+  opacity: 1;
+  text-shadow: 0 0 12px #ffcb81;
+  color: white;
+}
+#pause {
+  width: 44px;
+}
+#gardenLink,
+#date,
+#estimate,
+#reading small {
+  font:
+    10px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+#garden {
+  inset: 0;
+  text-align: center;
+  pointer-events: none;
+}
+#garden button {
+  pointer-events: auto;
+}
+#modes,
+#dial,
+#poem,
+#last {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+}
+#modes {
+  top: 9%;
+  display: flex;
+  gap: 3vw;
+  white-space: nowrap;
+}
+#modes button {
+  font: italic clamp(18px, 2vw, 32px) Bloom;
+  opacity: 0.7;
+}
+#modes button[aria-pressed="true"] {
+  color: white;
+  opacity: 1;
+}
+#modes button[aria-pressed="true"]:after {
+  content: "";
+  display: block;
+  background: #ffdf9f;
+  margin: 6px auto -8px;
+  width: 46%;
+  height: 3px;
+  border-radius: 100% 0;
+  box-shadow: 0 0 9px #ffdf9f;
+}
+#dial {
+  top: 54%;
+  width: calc(var(--r) * 1.57);
+}
+#date,
+#estimate,
+#reading small {
+  display: block;
+  color: #ffe5b6;
+  font-size: clamp(9px, calc(var(--r) * 0.047), 13px);
+}
+#reading {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 7px auto;
+  row-gap: 5px;
+}
+#reading b {
+  font: normal calc(var(--r) * 0.225) / 1 Bloom;
+  flex: 0 0 25%;
+}
+#reading.life b {
+  flex-basis: 32%;
+  font-size: calc(var(--r) * 0.176);
+}
+#reading small {
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+#estimate {
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+#poem {
+  top: 84%;
+  width: min(90%, 850px);
+  font: italic clamp(18px, min(2.4vw, 3.8vh), 39px) / 1.1 Bloom;
+  text-wrap: balance;
+}
+#last {
+  top: 94%;
+  font: italic clamp(20px, 2vw, 31px) Bloom;
+  white-space: nowrap;
+}
+#last:before {
+  content: "✦";
+  font-size: 0.68em;
+  text-shadow: 0 0 12px #ffd666;
+  margin-right: 12px;
+}
+#letter {
+  inset: 10% 6% 5% 55%;
+  overflow-y: auto;
+  touch-action: pan-y;
+  user-select: text;
+  scrollbar-color: #dec28b66 transparent;
+  scrollbar-width: thin;
+  font: clamp(20px, 1.72vw, 30px) / 1.42 Bloom;
+  padding: 4vh 2vw 8vh 0;
+  mask-image: linear-gradient(transparent, #000 5%, #000 94%, transparent);
+}
+#letter h2 {
+  font: normal 1.19em Bloom;
+  letter-spacing: 0.04em;
+  color: #ffde9c;
+}
+#letter p {
+  margin: 0.9em 0;
+}
+@media (max-aspect-ratio: 9/10), (max-width: 760px) {
+  #routes button {
+    width: 36px;
+    font-size: 0;
+  }
+  #routes button:before {
+    content: "✧";
+    font-size: 20px;
+  }
+  #routes button[aria-current="true"]:before {
+    content: "✦";
+  }
+  #routes {
+    gap: 0;
+  }
+  #regions {
+    gap: 0;
+  }
+  #gardenLink {
+    letter-spacing: 0.08em;
+    font-size: 9px;
+  }
+  #thought {
+    font-size: clamp(19px, 5.5vw, 29px);
+  }
+  #modes {
+    top: 14%;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  #letter {
+    inset: 44% 6% 1%;
+    font-size: 20px;
+  }
+  #poem {
+    top: 81%;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #modes {
+    top: 8%;
+  }
+  #poem {
+    top: 85%;
+    font-size: 16px;
+  }
+  #last {
+    top: 94%;
+    font-size: 16px;
+  }
+  #thought {
+    top: 76%;
+    font-size: 18px;
+  }
+  #regions {
+    bottom: 0;
+  }
+  #reading {
+    margin: 0;
+    row-gap: 0;
+  }
+  #reading small {
+    margin: 0;
+    font-size: 8px;
+  }
+  #estimate {
+    font-size: 8px;
+  }
+  #letter {
+    font-size: 17px;
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  #intro {
+    left: 6vw;
+    width: 88vw;
+    top: auto;
+    bottom: max(7vh, env(safe-area-inset-bottom));
+    transform: none;
+    text-align: center;
+  }
+  #intro h2 {
+    font-size: min(10.35vw, 6.85vh);
+  }
+  #intro p {
+    font-size: clamp(16px, min(4.8vw, 2.65vh), 24px);
+    width: 95%;
+    margin: auto;
+  }
+  .sigil {
+    justify-content: center;
+    font-size: 19px;
+  }
+  .sigil:before {
+    display: block;
+  }
+  #wander {
+    margin-top: 2.5vh;
+    font-size: 10px;
+    gap: 12px;
+  }
+}
+@media (max-height: 475px) and (orientation: landscape) {
+  #intro {
+    left: 10vw;
+    width: 45vw;
+  }
+  .sigil {
+    display: none;
+  }
+  #intro p {
+    font-size: 16px;
+  }
+  #wander {
+    margin-top: 6px;
+    font-size: 9px;
+  }
+  #regions small {
+    display: none;
+  }
+  .round {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sound span {
+    animation: none !important;
+  }
+}
+
+@media (max-aspect-ratio: 9/10) {
+  #intro:before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -10vh -7vw -10vh;
+    background: linear-gradient(transparent, #03060c94 29%, #020306b8);
+  }
+}
+
+@media (max-height: 370px) and (orientation: landscape) {
+  #intro {
+    left: 13vw;
+    width: 39vw;
+  }
+  #intro h2 {
+    font-size: 8vh;
+  }
+  #intro p {
+    font-size: clamp(12px, 4.7vh, 16px);
+    line-height: 1.25;
+  }
+  #wander {
+    gap: 5px;
+    letter-spacing: 0.14em;
+    font-size: 8px;
+    white-space: nowrap;
+    padding: 6px 0;
+  }
+  #wander span {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #sound {
+    animation: introduce 1.8s 1s both;
+  }
+  @keyframes introduce {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 0.83;
+    }
+  }
+}
+
+#reading b {
+  min-width: 0;
+}
+#letter h2 {
+  text-wrap: balance;
+}
+@media (max-aspect-ratio: 9/10) {
+  #letter h2 {
+    font-size: 5.25vw;
+  }
+  #letter {
+    top: 42%;
+  }
+  #poem {
+    width: 78%;
+    top: 80%;
+  }
+  #modes {
+    top: 13%;
+  }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #reading small {
+    font-size: clamp(6px, 2vh, 9px);
+    letter-spacing: 0;
+  }
+  #date {
+    font-size: 8px;
+  }
+  #reading.life b {
+    font-size: calc(var(--r) * 0.148);
+  }
+  #dial {
+    top: 52.5%;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  #modes {
+    top: 15%;
+  }
+  #poem {
+    top: 82%;
+    font-size: 16px;
+  }
+  #last {
+    top: 93%;
+    font-size: 18px;
+  }
+  #reading small {
+    font-size: 8px;
+  }
+}
