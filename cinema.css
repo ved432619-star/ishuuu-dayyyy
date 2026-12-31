@@ -1,0 +1,126 @@
+#water{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:screen;z-index:-1;pointer-events:none}
+@media(max-aspect-ratio:4/5){#water{object-position:50% center;scale:1.06;transform-origin:top}}
+#flight{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+#opening{background:radial-gradient(ellipse,#07132e77,#070e24e8)}
+#mail{margin-left:auto;margin-right:18px;color:var(--gold);font:23px Georgia}
+header{z-index:5}
+[data-world=time] #flight{opacity:.39}
+[data-world=post]{--art:url(art/room.webp)}
+[data-world=origin],[data-world=cinema]{--art:radial-gradient(#34224c,#030c23)}
+[data-world=lake] main,[data-world=birthday] main,[data-world=cinema] main,[data-world=origin] main{overflow:hidden}
+[data-world=lake] h1{font-size:min(8vw,14vh)}
+[data-world=lake] section{pointer-events:none;z-index:1}
+[data-world=lake] section button{pointer-events:auto}
+.print{position:relative;width:var(--w,10vw);height:calc(var(--w,10vw)*1.21);padding:5px 5px 14px;background:#fff5dc;box-shadow:0 10px 30px #07092070,0 0 1px #fff;transform:rotate(var(--angle,-7deg));border-radius:2px;transition:scale .3s}
+.print img{width:100%;height:100%;object-fit:cover;display:block;background:#261d34}
+.print:hover,.print:focus-visible{z-index:4;scale:1.1}
+[data-world=lake] main>.print,#garland .print{position:absolute;--w:min(12vw,18vh);top:22%;left:4%;transform-origin:top;animation:sway 6s ease-in-out infinite alternate}
+[data-world=lake] main>.print:before{content:"";position:absolute;bottom:100%;left:50%;height:60vh;width:1px;background:#ffd99196}
+[data-world=lake] main>.print:after{content:"✦";color:#ffd88d;font-size:24px;text-shadow:0 0 9px #d26912;position:absolute;top:-15px;left:calc(50% - 10px)}
+[data-world=lake] main>.print:nth-last-child(3){left:auto;right:4%;top:18%;--angle:8deg;animation-delay:-4s}
+[data-world=lake] main>.print:nth-last-child(2){top:57%;left:10%;--angle:9deg;animation-delay:-3s;z-index:-1}
+[data-world=lake] main>.print:last-child{top:55%;left:auto;right:9%;animation-delay:-1s;z-index:-1}
+@keyframes sway{to{transform:rotate(calc(var(--angle,-7deg) + 4deg))}}
+#garland .print{--w:min(11vw,16vh);top:14%;left:8%}
+#garland .print:nth-child(even){right:8%;left:auto;--angle:6deg}
+#garland .print:nth-child(3),#garland .print:nth-child(4){top:40%;--angle:3deg;animation-delay:-3s}
+#garland .print:nth-child(5),#garland .print:nth-child(6){top:66%;animation-delay:-1s}
+#garland{position:absolute;inset:0;pointer-events:none}
+#garland button{pointer-events:auto}
+[data-world=birthday] h1{font-size:min(5vw,8vh)}
+#count{font-size:min(6vw,9vh)}
+#note{position:relative;display:flex;align-items:center;justify-content:space-between;width:min(65vw,54vh,480px);aspect-ratio:2.2;margin:4vh auto;padding:14px;background:repeating-linear-gradient(80deg,#fff3bd20 0 1px,transparent 1px 3px),radial-gradient(ellipse,#ffedac,#e9b56b 73%,#a55b39);color:#593422;outline:3px double #704722;outline-offset:-9px;box-shadow:0 0 55px #ffb0445c;transform:rotate(-4deg);animation:glimmer 4s ease-in-out infinite alternate}
+#note:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 21%,#542c1a42 25%,#fff7bd73 25%,transparent 32% 69%,#57341a45 75%,#fff7bd82 75%,transparent 79%)}
+.engraving{width:20%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:italic 18px Story}
+.engraving b,.seal{background:repeating-conic-gradient(#5b442c77 0 1deg,transparent 1deg 5deg);border-radius:50%;border:3px double #724414;width:100%;aspect-ratio:1;display:grid;place-items:center}
+.seal{width:38%;font:normal clamp(40px,7vw,77px) Georgia;text-shadow:1px 1px #ffefa7;box-shadow:0 0 0 5px #f3d58f,0 0 0 6px #896232}
+.story p,.revelation p{max-width:530px;margin:auto}
+.unfolding .engraving{animation:hinge 1s both;transform-origin:right;background:#f3ce87}
+.unfolding .engraving:last-child{transform-origin:left}
+@keyframes hinge{from{transform:perspective(500px) rotateY(0)}to{transform:perspective(500px) rotateY(165deg)}}
+.unfolding #note{animation:open 1.15s both}
+.spark{position:absolute;left:50%;top:45%;background:gold;width:4px;height:4px;box-shadow:0 0 14px 3px #ffd692;border-radius:50%;animation:burst 1.1s ease-out both}
+@keyframes burst{from{transform:rotate(var(--ray)) translateY(0)}to{transform:rotate(var(--ray)) translateY(48vmin);opacity:0}}
+@keyframes open{0%{transform:rotate(-4deg)}45%{transform:rotate(0) scale(1.13);filter:brightness(1.7)}100%{transform:scale(2.2);opacity:0;filter:brightness(3) blur(9px)}}
+@keyframes drift{to{translate:0 -8px}}
+#fan{display:flex;justify-content:center;margin:4vh 0 6vh}
+#fan .print{--w:min(17vw,20vh);margin:0 -1%;animation:spread .95s both}
+#fan .print:first-child{--angle:-17deg;top:3vh}
+#fan .print:nth-child(3){--angle:0deg;z-index:1;top:-1vh}
+#fan .print:nth-child(4){--angle:7deg}
+#fan .print:last-child{--angle:17deg;top:3vh}
+@keyframes spread{from{opacity:.1;transform:translateY(70px) scale(.2)}}
+.revelation h1{margin-top:12px}
+#constellation{width:min(87vw,126vh);margin:3vh auto;display:grid;grid-template-columns:repeat(7,1fr);gap:1.6vmin;justify-items:center}
+#constellation .print{--w:min(10vw,13vh);height:calc(var(--w)*1.13);--lift:6px;animation:drift 3.8s var(--delay) alternate infinite ease-in-out}
+#constellation .print:nth-child(15){grid-column:2}
+.transport,#projection div{display:flex;gap:20px;justify-content:center;align-items:center;font:22px Story}
+.transport button,#projection button{border:1px solid #ffdb95a8;border-radius:50%}
+#gift:has(#projection){width:fit-content;max-width:96vw;background:#070d1c;padding:50px 12px 10px}
+#projection img{display:block;max-width:86vw;max-height:65dvh;margin:auto auto 10px}
+.paper{max-width:520px;text-shadow:none;background:repeating-linear-gradient(#fffae900 0 28px,#bd88441a 28px 29px),#fff3d9;color:#473127;padding:36px clamp(23px,4vw,48px);box-shadow:0 15px 65px #050513aa;outline:1px solid #97764a77;outline-offset:-10px}
+.paper h1{font-size:46px}
+.paper small,.paper em{color:#873a27}
+.paper p{text-align:left;font:21px/29px Story;margin-top:16px}
+.paper button{color:#fff4d9;background:#772c23;margin-top:22px}
+#map{padding:20px 26px}
+#map h2{font-size:38px;margin:10px auto}
+#map nav button{font-size:21px;padding:6px}
+@media(max-aspect-ratio:4/5){
+[data-world=lake] h1{font-size:min(18vw,10vh)}
+[data-world=lake] main>.print{--w:min(19vw,11vh);top:61%;left:6%}
+[data-world=lake] main>.print:nth-last-child(3){top:65%;right:5%}
+[data-world=lake] main>.print:nth-last-child(2){top:69%;left:27%}
+[data-world=lake] main>.print:last-child{top:70%;right:28%}
+[data-world=lake] main>.print:before{height:4vh}
+[data-world=lake] section{top:39%}
+.print{padding:3px 3px 8px}
+#constellation{grid-template-columns:repeat(4,1fr);width:88vw;gap:1vh 1vw}
+#constellation .print{--w:min(19vw,11vh)}
+#constellation .print:nth-child(15){grid-column:auto}
+#note{width:min(83vw,48vh)}
+#garland .print{--w:min(19vw,10vh);left:9%;top:14%}
+#garland .print:nth-child(even){right:9%}
+#garland .print:nth-child(3),#garland .print:nth-child(4){left:40%;top:14%}
+#garland .print:nth-child(4){top:72%}
+#garland .print:nth-child(5),#garland .print:nth-child(6){top:72%}
+.luna{width:8vh;margin-bottom:2vh}
+[data-world=birthday] h1{font-size:clamp(32px,10vw,46px)}
+#count{font-size:11vw}
+#position span{gap:7px}
+footer{gap:7px}
+#mail{margin-right:4px}
+}
+@media(max-height:580px){
+.story h1,.revelation h1{font-size:32px}
+.story p,.revelation p{font-size:17px}
+.story small,.revelation small,.theatre small{display:none}
+#note{margin:12px auto;width:43vh;padding:7px}
+.engraving{font-size:11px}
+.seal{font-size:26px}
+#fan{margin:0 auto 16px}
+#fan .print{--w:min(16vw,14vh)}
+#constellation{margin:0 auto;gap:5px}
+.transport{font-size:18px}
+#constellation .print{--w:min(15vw,12vh)}
+#garland .print{--w:8vh}
+#position span{gap:6px}
+}
+@media(max-height:580px) and (orientation:portrait){#constellation .print{--w:10vh}}
+@media(max-height:460px) and (orientation:landscape){#constellation .print{--w:11vh}.story br{display:none}.story p{max-width:90vw}}
+@media(prefers-reduced-motion:reduce){.print,#note{animation:none!important}}
+@keyframes glimmer{to{box-shadow:0 0 70px #ffb0449c}}
+#mode{font:11px Arial;text-transform:uppercase;letter-spacing:.17em;color:var(--gold)}
+.playing #constellation{display:grid;place-items:center;width:100%;height:min(48vh,43vw);perspective:1300px;transform-style:preserve-3d}
+.playing #constellation .print{position:absolute;--w:min(30vw,36vh);height:calc(var(--w)*1.26);animation:none;transition:transform 1.1s cubic-bezier(.25,.65,.24,1),opacity .65s;transform:translate3d(calc(var(--offset)*87%),calc(var(--depth)*6%),calc(var(--depth)*-140px)) rotateY(calc(var(--offset)*-24deg)) rotateZ(calc(var(--offset)*5deg));padding:8px 8px 25px}
+.playing #constellation .print[inert]{opacity:0;pointer-events:none}
+.playing #constellation .print:before{content:"";position:absolute;inset:100% 0 auto;height:15%;background:linear-gradient(#ffe2a031, transparent);filter:blur(8px)}
+@media(max-aspect-ratio:4/5){
+.playing #constellation{height:min(48vh,98vw)}
+.playing #constellation .print{--w:min(65vw,33vh)}
+}
+@media(max-height:480px){
+.playing #constellation{height:37vh;margin:auto}
+.playing #constellation .print{--w:26vh;padding:4px 4px 10px}
+}
+@media(prefers-reduced-motion:reduce){.playing #constellation .print{transition:none}}
