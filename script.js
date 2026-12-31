@@ -4,7 +4,16 @@
 'use strict';
 
 // ── AUDIO ──────────────────────────────────────
-const audio = new (window.AudioContext || window.webkitAudioContext)();
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const AudioEngine = window.AudioContext || window.webkitAudioContext;
+const audio = AudioEngine ? new AudioEngine() : {state:'suspended',resume:async()=>{}};
+function activateWithKeyboard(element) {
+    element.tabIndex=0;
+    element.setAttribute('role','button');
+    element.onkeydown=e=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();element.click();}
+    };
+}
 function tone(freq, dur, type='sine', vol=0.26) {
     if (audio.state==='suspended') return;
     const o=audio.createOscillator(), g=audio.createGain();
@@ -41,6 +50,7 @@ function startAmbient(){
 function initIntro(){
     const intro=document.getElementById('introScreen');
     if(!intro)return;
+    activateWithKeyboard(intro);
     intro.addEventListener('click',()=>{
         if(audio.state==='suspended') audio.resume();
         playIntro(); startAmbient();
@@ -59,6 +69,7 @@ function initIntro(){
 
 // ── EYE BLINK ──────────────────────────────────
 function eyeBlink(onMid){
+    if(reducedMotion.matches){onMid();return;}
     const blink=document.getElementById('eyeBlink');
     blink.classList.add('blinking');
     setTimeout(()=>{ if(onMid) onMid(); },260);
@@ -73,6 +84,7 @@ function showPage(id){
     document.getElementById(id).classList.add('show');
 }
 function goTo(fromId, toId, onDone){
+    if(!document.getElementById(fromId).classList.contains('show')) return;
     eyeBlink(()=>{
         const from=document.getElementById(fromId), to=document.getElementById(toId);
         from.classList.remove('show'); from.style.opacity='';
@@ -105,6 +117,7 @@ function startRosePetals(){
     if(!rain||rain.dataset.on)return; rain.dataset.on='1';
     const roses=['🌹','🌸','🌺','✿','❀'];
     const spawn=()=>{
+        if(!rain.offsetWidth || reducedMotion.matches) return;
         const el=document.createElement('div'); el.className='rose-petal';
         el.textContent=roses[Math.floor(Math.random()*roses.length)];
         Object.assign(el.style,{
@@ -203,6 +216,7 @@ function spawnP2Decor(){
     const layer=document.getElementById('sakuraLayer');
     if(layer){
         const spawnPetal=()=>{
+            if(!layer.offsetWidth || reducedMotion.matches) return;
             const el=document.createElement('div'); el.className='sakura-petal';
             const sz=Math.random()*10+8;
             Object.assign(el.style,{
@@ -283,7 +297,11 @@ function buildCdPhotos(){
     // film reel photos — top strip and bottom strip scrolling opposite directions
     const topPhotos=[{n:8},{n:20},{n:37},{n:62},{n:71},{n:24},{n:11},{n:17}];
     const botPhotos=[{n:38},{n:45},{n:50},{n:56},{n:60},{n:66},{n:72},{n:13}];
-    const captions=['ethereal','stunning','gorgeous','glowing','radiant','dreamy','iconic','magic'];
+    const used=new Set([...topPhotos,...botPhotos].map(item=>item.n));
+    for(let n=1;n<=76;n++){
+        if(!used.has(n)) (topPhotos.length<=botPhotos.length?topPhotos:botPhotos).push({n});
+    }
+
 
     [
         {strip:document.getElementById('reelTopStrip'), photos:topPhotos, h:82},
@@ -359,6 +377,7 @@ function startTyping(){
     if(!el)return;
     let mI=0,cI=0,del=false;
     function tick(){
+        if(!document.getElementById('p2').classList.contains('show'))return;
         const m=msgs[mI];
         if(!del){ el.textContent=m.slice(0,++cI); if(cI===m.length){del=true;setTimeout(tick,1850);return;} }
         else     { el.textContent=m.slice(0,--cI); if(cI===0){del=false;mI=(mI+1)%msgs.length;} }
@@ -371,28 +390,6 @@ function startTyping(){
 /* ══════════════════════════════════════════════
    COUNTDOWN
 ══════════════════════════════════════════════ */
-function startCountdown(){
-    const target=new Date('April 3, 2026 00:00:00').getTime();
-    const pad=n=>String(n).padStart(2,'0');
-    function flip(id,val){
-        const el=document.getElementById(id);
-        if(!el||el.textContent===val)return;
-        el.classList.remove('cd-flip'); void el.offsetWidth;
-        el.classList.add('cd-flip'); el.textContent=val;
-        setTimeout(()=>el.classList.remove('cd-flip'),320);
-    }
-    const update=()=>{
-        const d=target-Date.now();
-        if(d<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='00';});confettiBurst();return;}
-        flip('cd-d',pad(Math.floor(d/86400000)));
-        flip('cd-h',pad(Math.floor(d/3600000%24)));
-        flip('cd-m',pad(Math.floor(d/60000%60)));
-        flip('cd-s',pad(Math.floor(d/1000%60)));
-    };
-    update(); setInterval(update,1000);
-}
-
-
 /* ══════════════════════════════════════════════
    NO BUTTON
 ══════════════════════════════════════════════ */
@@ -417,6 +414,7 @@ function startPetals(){
     if(!layer)return;
     const pts=['🌸','🌺','🌷','🌹','💮'];
     const spawn=()=>{
+        if(!layer.offsetWidth || reducedMotion.matches) return;
         const el=document.createElement('div'); el.className='petal';
         el.textContent=pts[Math.floor(Math.random()*pts.length)];
         Object.assign(el.style,{left:Math.random()*100+'%',fontSize:(Math.random()*11+9)+'px',animationDuration:(Math.random()*5+8)+'s',animationDelay:(Math.random()*.8)+'s'});
@@ -539,7 +537,7 @@ function buildBoard(){
     });
     const envWrap=document.createElement('div'); envWrap.className='env-wrap';
     envWrap.style.cssText='left:50%;top:50%;transform:translate(-50%,-50%);z-index:12;';
-    const env=document.createElement('div'); env.className='envelope'; env.id='envelope'; env.onclick=openEnvelope;
+    const env=document.createElement('div'); env.className='envelope'; env.id='envelope'; env.onclick=openEnvelope; activateWithKeyboard(env); env.setAttribute('aria-label','Read the letter');
     const flap=document.createElement('div'); flap.className='env-flap'; flap.id='envFlap';
     const body=document.createElement('div'); body.className='env-body';
     const seal=document.createElement('div'); seal.className='env-seal'; seal.id='envSeal'; seal.textContent='💌';
@@ -565,19 +563,21 @@ function buildBoard(){
 ══════════════════════════════════════════════ */
 let envOpened=false;
 window.openEnvelope=function(){
-    if(envOpened)return; envOpened=true;
+    if(envOpened)return;
+    envOpened=true;
     playLetter();
     document.getElementById('envFlap').classList.add('open');
     const seal=document.getElementById('envSeal'); seal.style.transform='scale(0)'; seal.style.opacity='0';
     setTimeout(()=>{ confettiBurst(); document.getElementById('modal').classList.add('open'); },700);
 };
-window.closeLetter=function(){ document.getElementById('modal').classList.remove('open'); };
+window.closeLetter=function(){ envOpened=false; document.getElementById('modal').classList.remove('open'); };
 
 
 /* ══════════════════════════════════════════════
    CONFETTI
 ══════════════════════════════════════════════ */
 function confettiBurst(){
+    if(reducedMotion.matches) return;
     const canvas=document.getElementById('confetti'); if(!canvas)return;
     const ctx=canvas.getContext('2d');
     canvas.width=window.innerWidth; canvas.height=window.innerHeight;
@@ -617,19 +617,27 @@ document.getElementById('yesBtn').addEventListener('click',()=>{
     goTo('p1','p2',startTyping);
     setTimeout(()=>{
         goTo('p2','p3',()=>{ buildStarfield(); buildCdPhotos(); startCountdown(); confettiBurst(); });
-    },6500);
+    },reducedMotion.matches?900:6500);
 });
 
 document.getElementById('toBoard').addEventListener('click',()=>{
     playChime(); confettiBurst();
-    goTo('p3','p4',()=>{ buildLights(); buildBunting(); buildBoard(); startPetals(); confettiBurst(); });
+    goTo('p3','p4',()=>{
+        if (!document.getElementById('boardScene').dataset.built) {
+            buildLights();
+            buildBunting();
+            buildBoard();
+            startPetals();
+        }
+        confettiBurst();
+    });
 });
 
 
 /* ══════════════════════════════════════════════
    INIT
 ══════════════════════════════════════════════ */
-window.addEventListener('load',()=>{
+document.addEventListener('DOMContentLoaded',()=>{
     initIntro();
     spawnParticles();
     spawnSparkles();
@@ -742,16 +750,6 @@ function playDoorOpen(){
     setTimeout(()=>tone(196,.32,'sine',.038),110);
     setTimeout(()=>tone(247,.52,'sine',.032),250);
     setTimeout(()=>tone(330,.74,'triangle',.024),360);
-}
-
-function playDoorFile(){
-    const el = document.getElementById('doorOpenAudio');
-    if(!el) return;
-    try {
-        el.currentTime = 0;
-        const p = el.play();
-        if(p && typeof p.catch === 'function') p.catch(()=>{});
-    } catch(_err){}
 }
 
 const MUSEUM_TRANSITION_MS = 5900;
@@ -882,7 +880,7 @@ function startHallAmbience(){
 function buildHallway(){
     const page=document.getElementById('p9');
     const wrap=document.getElementById('hallFrames');
-    if(!page || !wrap || wrap.dataset.built) return;
+    if(!page || !wrap) return;
 
     wrap.dataset.built='1';
     wrap.innerHTML='';
@@ -913,7 +911,7 @@ function buildHallway(){
         const img=document.createElement('img');
         img.src=`photo%20%28${cfg.photo}%29.jpeg`;
         img.alt='';
-        img.loading='lazy';
+        img.loading='eager';
         img.decoding='async';
         img.onerror=()=>{ frame.style.display='none'; };
 
@@ -922,54 +920,6 @@ function buildHallway(){
     });
 }
 
-function buildMuseumPage(){
-    const page=document.getElementById('p10');
-    const holder=document.getElementById('museumExhibits');
-    if(!page || !holder || page.dataset.built) return;
-
-    page.dataset.built='1';
-    holder.innerHTML='';
-
-    GRATITUDE_EXHIBITS.forEach((ex, i)=>{
-        const card=document.createElement('article');
-        card.className='museum-exhibit';
-        card.style.setProperty('--reveal-delay', `${i * 0.08}s`);
-        card.innerHTML=`
-            <div class="museum-exhibit-copy">
-                <p class="museum-exhibit-tag">${ex.tag}</p>
-                <h3 class="museum-exhibit-title">${ex.title}</h3>
-                <div class="museum-exhibit-text">${ex.text}</div>
-            </div>
-            <div class="museum-exhibit-photo">
-                <img src="photo%20%28${ex.photo}%29.jpeg" alt="" loading="lazy" decoding="async">
-            </div>
-        `;
-        const img=card.querySelector('img');
-        if(img){
-            img.onerror=()=>{
-                const box = img.closest('.museum-exhibit-photo');
-                if(box) box.style.display='none';
-            };
-        }
-        holder.appendChild(card);
-    });
-
-    const reveal=new IntersectionObserver((entries)=>{
-        entries.forEach(entry=>{
-            if(entry.isIntersecting){
-                entry.target.classList.add('show');
-                reveal.unobserve(entry.target);
-            }
-        });
-    }, { threshold:.16, rootMargin:'0px 0px -6% 0px' });
-
-    holder.querySelectorAll('.museum-exhibit').forEach(card=>reveal.observe(card));
-}
-
-
-/* ══════════════════════════════════════════════
-   PAGE 5 · POEM SETUP
-══════════════════════════════════════════════ */
 function buildPoemPage(){
     const page=document.getElementById('p5');
     if(!page||page.dataset.built)return; page.dataset.built='1';
@@ -1011,6 +961,7 @@ function startCandleSparks(){
     const layer=document.getElementById('candleLayer');
     if(!layer)return;
     setInterval(()=>{
+        if(!layer.offsetWidth || reducedMotion.matches) return;
         const el=document.createElement('div'); el.className='candle-spark';
         const sz=Math.random()*5+3;
         Object.assign(el.style,{
@@ -1036,12 +987,13 @@ function buildNotePage(){
     const dateEl=document.getElementById('noteDate');
     if(dateEl){
         const now=new Date();
-        const opts={weekday:'long',year:'numeric',month:'long',day:'numeric'};
+        const opts={timeZone:TIME_ZONE,weekday:'long',year:'numeric',month:'long',day:'numeric'};
         dateEl.textContent=now.toLocaleDateString('en-IN',opts);
     }
 
     // typewriter reveal
     const body=document.getElementById('noteBody');
+    if(reducedMotion.matches){body.textContent=DAILY_NOTE;body.style.whiteSpace='pre-line';return;}
     if(body){
         body.innerHTML='';
         let i=0;
@@ -1088,42 +1040,37 @@ document.addEventListener('DOMContentLoaded',()=>{
         });
     }
 
-    const toMuseumIntro=document.getElementById('toMuseumIntro');
-    if(toMuseumIntro){
-        toMuseumIntro.addEventListener('click',()=>{
-            if(audio.state==='suspended') audio.resume().catch(()=>{});
-            playChime();
-            goTo('p6','p7');
-            setTimeout(()=>{
-                goTo('p7','p8');
-            },MUSEUM_TRANSITION_MS);
+    const door=document.getElementById('museumDoor');
+    let pending;
+    function enterDoor(){
+        clearTimeout(pending);
+        door.classList.remove('opening');
+        door.disabled=false;
+        goTo('p7','p8');
+    }
+    function enterGallery(){
+        clearTimeout(pending);
+        stopHallAmbience(650);
+        goTo('p9','p10',()=>{
+            buildMuseumPage();
         });
     }
-
-    const museumDoor=document.getElementById('museumDoor');
-    if(museumDoor){
-        museumDoor.addEventListener('click',()=>{
-            if(museumDoor.dataset.busy) return;
-            museumDoor.dataset.busy='1';
-            if(audio.state==='suspended') audio.resume().catch(()=>{});
-
-            playDoorOpen();
-            playDoorFile();
-            museumDoor.classList.add('opening');
-
-            setTimeout(()=>{
-                goTo('p8','p9',()=>{
-                    buildHallway();
-                    startHallAmbience();
-
-                    setTimeout(()=>{
-                        stopHallAmbience(950);
-                        goTo('p9','p10',()=>{
-                            buildMuseumPage();
-                        });
-                    },HALLWAY_TRAVEL_MS);
-                });
-            },DOOR_OPEN_MS);
-        });
-    }
+    document.getElementById('skipIntro').onclick=enterDoor;
+    document.getElementById('skipHall').onclick=enterGallery;
+    document.getElementById('toMuseumIntro').onclick=()=>{
+        playChime();
+        goTo('p6','p7');
+        pending=setTimeout(enterDoor,reducedMotion.matches?900:MUSEUM_TRANSITION_MS);
+    };
+    door.onclick=()=>{
+        door.disabled=true;
+        playDoorOpen();
+        door.classList.add('opening');
+        pending=setTimeout(()=>{
+            goTo('p8','p9');
+            buildHallway();
+            pending=setTimeout(enterGallery,reducedMotion.matches?900:HALLWAY_TRAVEL_MS);
+            if(AudioEngine) startHallAmbience();
+        },reducedMotion.matches?30:DOOR_OPEN_MS);
+    };
 });

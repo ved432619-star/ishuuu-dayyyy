@@ -8,19 +8,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,300;1,6..96,400;1,6..96,600&family=Great+Vibes&family=IM+Fell+English:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="museum.css">
 </head>
 <body>
 
 <!-- EYE BLINK TRANSITION -->
 <div id="eyeBlink" class="eye-blink">
-    <img src="photos/photo%20%2832%29.jpeg" class="blink-eye-img" alt="">
+    <img src="photo%20%2832%29.jpeg" class="blink-eye-img" alt="">
     <div class="blink-lid blink-top"></div>
     <div class="blink-lid blink-bot"></div>
 </div>
 
 <!-- INTRO SCREEN -->
-<div id="introScreen" class="intro-screen">
-    <img src="photos/photo%20%2832%29.jpeg" alt="" class="intro-photo">
+<div tabindex="0" role="button" id="introScreen" class="intro-screen">
+    <img src="photo%20%2832%29.jpeg" alt="" class="intro-photo">
     <div class="intro-veil"></div>
     <div class="intro-words">
         <p class="intro-main">stay here for a second…</p>
@@ -79,6 +80,7 @@
     <div class="cd-card">
         <span class="cd-crown">👑</span>
         <h2 class="cd-heading">oh, my princess ✨</h2>
+        <p class="inscription" id="arrival"></p>
         <div class="cd-timer">
             <div class="cd-unit"><b id="cd-d">00</b><span>Days</span></div>
             <div class="cd-colon">:</div>
@@ -89,6 +91,18 @@
             <div class="cd-unit cd-pulse"><b id="cd-s">00</b><span>Secs</span></div>
         </div>
         <p class="cd-caption">the day is coming when my favourite person came into this world 💗</p>
+        <p class="inscription">✦ &nbsp; the time you have lived &nbsp; ✦</p>
+        <div class="cd-timer" id="life">
+            <div class="cd-unit"><b id="life-d">00</b><span>Days</span></div>
+            <div class="cd-colon">:</div>
+            <div class="cd-unit"><b id="life-h">00</b><span>Hours</span></div>
+            <div class="cd-colon">:</div>
+            <div class="cd-unit"><b id="life-m">00</b><span>Mins</span></div>
+            <div class="cd-colon">:</div>
+            <div class="cd-unit cd-pulse"><b id="life-s">00</b><span>Secs</span></div>
+        </div>
+
+        <p id="estimate"></p>
         <button id="toBoard" class="btn-yes cd-btn">come see the little memories ✨</button>
     </div>
 </section>
@@ -199,6 +213,7 @@
 
 <!-- PAGE 7 · MUSEUM TRANSITION -->
 <section id="p7" class="page museum-transition-page">
+    <button class="skip" id="skipIntro">Go to the door →</button>
     <div class="museum-transition-bloom"></div>
     <div class="museum-transition-floor"></div>
     <div class="museum-transition-wrap">
@@ -238,11 +253,11 @@
         <p class="museum-door-under">enter softly</p>
     </div>
 
-    <audio id="doorOpenAudio" src="audio/door-open.mp3" preload="auto"></audio>
 </section>
 
 <!-- PAGE 9 · MEMORY HALLWAY -->
 <section id="p9" class="page museum-hall-page">
+    <button class="skip" id="skipHall">Enter the gallery →</button>
     <div class="museum-hall">
         <div class="museum-hall-camera">
             <div class="museum-hall-world">
@@ -264,39 +279,36 @@
 
 <!-- PAGE 10 · GRATITUDE MUSEUM -->
 <section id="p10" class="page museum-page">
-    <div class="museum-bg"></div>
-    <div class="museum-vignette"></div>
-    <div class="museum-aurora"></div>
-    <div class="museum-top-light"></div>
-
-    <div class="museum-wrap">
-        <div class="museum-chamber-shell">
-            <div class="museum-chamber-spotlight left"></div>
-            <div class="museum-chamber-spotlight right"></div>
-            <div class="museum-side-plaque left"><span>gratitude gallery</span></div>
-            <div class="museum-side-plaque right"><span>final chamber</span></div>
-            <div class="museum-hero">
-                <div class="museum-hero-glow"></div>
-                <p class="museum-kicker">✦ &nbsp; hidden final wing &nbsp; ✦</p>
-                <h2 class="museum-title">what you never knew you gave me</h2>
-                <p class="museum-subtitle">a museum of the beautiful things your presence left in my life</p>
-                <p class="museum-small">some feelings were too large to stay inside one note</p>
+    <div id="wall" class="chamber" tabindex="-1">
+        <p class="inscription">✦ &nbsp; hidden final wing &nbsp; ✦</p>
+        <h2>what you never knew you gave me</h2>
+        <p class="sub">a museum of the beautiful things your presence left in my life</p>
+        <div id="museumExhibits"></div>
+        <div aria-live="polite">
+            <p id="exhibitTag" class="inscription"></p>
+            <h3 id="exhibitName"></h3>
+        </div>
+        <div class="actions"><button data-move="-1" aria-label="Previous exhibit">←</button><button id="readFrame">Open the exhibit</button><button data-move="1" aria-label="Next exhibit">→</button></div>
+        <button data-end>Final room &nbsp; ✦</button>
+    </div>
+    <div id="reading" class="chamber" tabindex="-1" hidden>
+        <button data-return>← Back to the gallery</button>
+        <div class="spread">
+            <div id="fullPrint"></div>
+            <div>
+                <p id="readTag" class="inscription"></p>
+                <h3 id="readTitle"></h3>
+                <p id="readText"></p>
             </div>
         </div>
-
-        <div class="museum-gallery-shell">
-            <div class="museum-gallery-arch"></div>
-            <div class="museum-gallery-floor-glow"></div>
-            <div id="museumExhibits" class="museum-exhibits"></div>
-        </div>
-
-        <div class="museum-closing">
-            <div class="museum-closing-photo">
-                <img src="photo%20%2863%29.jpeg" alt="">
-            </div>
-            <p class="museum-closing-line">some people leave memories.<br>you left meaning.</p>
-            <p class="museum-closing-sign">with all the gratitude my heart could hold ✦</p>
-        </div>
+        <div class="actions"><button data-move="-1" aria-label="Previous exhibit">←</button><button data-end>Final room &nbsp; ✦</button><button data-move="1" aria-label="Next exhibit">→</button></div>
+    </div>
+    <div id="ending" class="chamber" tabindex="-1" hidden>
+        <p class="inscription">some feelings were too large to stay inside one note</p>
+        <img src="photo (63).jpeg" alt="Closing photograph">
+        <h2>some people leave memories.<br><em>you left meaning.</em></h2>
+        <p class="sub">with all the gratitude my heart could hold ✦</p>
+        <div class="actions"><button data-return>Gallery</button><button id="again">Birthday clocks</button></div>
     </div>
 </section>
 
@@ -315,6 +327,8 @@
     </div>
 </div>
 
+<script src="clocks.js"></script>
+<script src="gallery.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
