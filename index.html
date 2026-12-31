@@ -6,16 +6,21 @@
 <meta name="theme-color" content="#0b1940">
 <title>Ishuuu’s Universe · 2027</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cinema.css">
 <script defer src="config.js"></script>
 <script defer src="time.js"></script>
 <script defer src="atmosphere.js"></script>
+<script defer src="cinema.js"></script>
 <script defer src="script.js"></script>
 </head>
 <body data-world="lake">
 <div id="land" aria-hidden="true"></div>
+<video id="flight" muted loop playsinline preload="none" aria-hidden="true" src="art/flight.mp4"></video>
+<video id="water" muted loop playsinline preload="none" aria-hidden="true" src="art/moon.mp4"></video>
 <canvas aria-hidden="true"></canvas>
 <header>
 <button id="atlas" aria-haspopup="dialog"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="15"/><ellipse cx="22" cy="22" rx="22" ry="7" transform="rotate(-34 22 22)"/><path d="M22 2Q23 21 37 22Q23 23 22 42Q21 23 7 22Q21 21 22 2" fill="currentColor"/></svg>Atlas</button>
+<button id="mail" aria-label="Open today’s letter">✉</button>
 <div id="audio">
 <button id="sound" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
 <input type="range" min="1" max="100" aria-label="Volume" hidden>

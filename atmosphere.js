@@ -52,14 +52,19 @@ function changeAir(key){
   world=key
   paint(0)
   if(!audio) return
-  filter.frequency.setTargetAtTime(air[key][0],audio.currentTime,.48)
-  wind.gain.setTargetAtTime(air[key][1],audio.currentTime,.44)
+  const tone = air[key] || air.time
+  filter.frequency.setTargetAtTime(tone[0],audio.currentTime,.48)
+  wind.gain.setTargetAtTime(tone[1],audio.currentTime,.44)
 }
 function startAir(){
   audio=new AudioContext()
   master=audio.createGain()
   master.gain.value=0
   master.connect(audio.destination)
+  const scoreLevel=audio.createGain()
+  scoreLevel.gain.value=.42
+  audio.createMediaElementSource(score).connect(scoreLevel).connect(master)
+  score.level=scoreLevel
   const noise=audio.createBuffer(2,audio.sampleRate*6,audio.sampleRate)
   for(let channel=0;channel<2;channel++){
     const samples=noise.getChannelData(channel)
@@ -102,10 +107,11 @@ toggle.onclick=async()=>{
   if(!audio) startAir()
   await audio.resume()
   enabled=!enabled
+  musicState()
   toggle.setAttribute("aria-pressed",enabled)
   toggle.lastElementChild.textContent=enabled?"Sound on":"Sound off"
   volume.hidden=!enabled
   mix()
   ping()
 }
-document.addEventListener("visibilitychange",()=>{paint(0);mix()})
+document.addEventListener("visibilitychange",()=>{paint(0);mix();musicState();playScene(world)})

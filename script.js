@@ -1,9 +1,9 @@
 const $ = selector => document.querySelector(selector)
 const main = $("main")
 const worlds = [
-  ["lake","Moonrise"],["time","A lifetime in seconds"],["birthday","Birthday countdown"],
-  ["station","The ₹20 ticket"],["room","The rain room"],["sky","Lantern river"],
-  ["garden","The wildflower garden"],["coast","Postcards from someday"]
+  ["lake","Moonrise"],["origin","Twenty rupees"],["cinema","The photo sky"],["time","A lifetime in seconds"],["birthday","Birthday countdown"],
+  ["station","The lost & found"],["room","The rain room"],["sky","Lantern river"],
+  ["garden","The wildflower garden"],["coast","Postcards from someday"],["post","Letters for Ishuuu"]
 ]
 let current = 0, timer, introTimer, deck = [], postcard = 0, total = 0
 const pad = n => String(n).padStart(2,"0")
@@ -51,6 +51,7 @@ function atlas() {
   })
   $("#map").showModal()
 }
+on("mail",()=>go(worlds.length-1))
 on("atlas",atlas)
 on("position",atlas)
 on("back",()=>go(current-1))
@@ -71,6 +72,7 @@ document.addEventListener("keydown",e=>{
 })
 function render() {
   clearInterval(timer)
+  clearInterval(projectionTimer)
   document.body.classList.remove('party')
   document.querySelectorAll("dialog[open]").forEach(d=>d.close())
   current = Math.max(0,worlds.findIndex(([id])=>id===location.hash.slice(1)))
@@ -78,15 +80,18 @@ function render() {
   document.body.dataset.world = key
   document.title = name+" · Ishuuu’s Universe"
   $("#position").innerHTML = pad(current+1)+'<span>'+worlds.map((_,i)=>'<i class="'+(i===current?'active':'')+'"></i>').join("")+'</span>'+pad(worlds.length)
+  main.classList.remove("playing")
   main.replaceChildren()
   main.focus({preventScroll:true})
   changeAir(key)
-  ;[lake,life,birthday,station,room,river,garden,coast][current]()
+  playScene(key)
+  ;[lake,originStory,cinema,life,birthday,station,room,river,garden,coast,post][current]()
 }
 function lake() {
   main.innerHTML = '<button id="moon" aria-label="Touch the moon"></button><section><div class="year">2027</div>'+
-    title("Ishuuu’s <em>Universe</em>")+'<p>A little world to wander in, whenever you like.</p>'+
-    button("enter","Begin the journey <b>⟶</b>")+'</section><button id="replay">↻ &nbsp; Replay intro</button>'
+    title("Ishuuu’s <em>Universe</em>")+'<p>It all began with twenty rupees.</p>'+
+    button("enter","Unfold the story <b>⟶</b>")+'</section><button id="replay">↻ &nbsp; Replay intro</button>'
+  hangPhotos()
   on("moon",()=>reveal(3,"Look who the moon was waiting for.","Found in the moonlight"))
   on("enter",()=>go(1))
   on("replay",intro)
@@ -94,13 +99,15 @@ function lake() {
 function intro() {
   const opening = $("#opening")
   opening.hidden = false
+  playScene("origin")
   for(const el of [$("header"),main,$("footer")]) el.inert = true
   opening.querySelector("button").focus()
   function end() {
     clearTimeout(introTimer)
     opening.hidden = true
+    playScene(worlds[current][0])
     for(const el of [$("header"),main,$("footer")]) el.inert = false
-    remember("seen2027","yes")
+    remember("seenDirector","yes")
     main.focus()
   }
   opening.querySelector("button").onclick = end
@@ -135,22 +142,19 @@ function birthday() {
       if(today) on("wish",()=>reveal(settings.birthdayPhoto,settings.birthdayWish,"Make a wish",true))
       document.body.classList.toggle("party",today)
     }
+    if(!$("#garland")) garland()
     if(!today) $("#count").innerHTML=values(left,["days","hours","minutes","seconds"])
   }
   update()
   timer = setInterval(update,1000)
 }
 function station() {
-  main.innerHTML = '<section>'+label("The little ticket office")+
-    '<button id="ticket">'+label("Ishuuu • All destinations")+'<strong>₹20</strong><em>Valid for a lifetime</em>'+label("Turn over ↻")+'</button></section>'
+  main.innerHTML = '<section>'+label("Left on the last train")+
+    '<button id="ticket">'+label("Lost & found")+'<strong>✧</strong><em>Something for the ride?</em>'+label("Draw a surprise →")+'</button></section>'
   on("ticket",()=>{
-    reveal(settings.portrait,"Just ₹20 on the day you were born. And look how far that little ticket has taken you.","Passenger no. 01 · "+dateLabel)
-    $("#ticket").innerHTML = label("Window open")+'<strong>✧</strong><em>Something for the ride?</em>'+label("Draw a surprise →")
-    on("ticket",()=>{
-      if(!deck.length) deck = settings.surprises.filter(([p])=>!reduced.matches || typeof p==='number')
-      const [photo,caption] = deck.splice(Math.floor(Math.random()*deck.length),1)[0]
-      reveal(photo,caption,"From the lost & found")
-    })
+    if(!deck.length) deck = settings.surprises.filter(([p])=>!reduced.matches || typeof p==='number')
+    const [photo,caption] = deck.splice(Math.floor(Math.random()*deck.length),1)[0]
+    reveal(photo,caption,"From the lost & found")
   })
 }
 function room() {
@@ -204,4 +208,4 @@ function coast() {
   show()
 }
 render()
-if(!location.hash && !remember("seen2027") && !reduced.matches) intro()
+if(!location.hash && !remember("seenDirector") && !reduced.matches) intro()
